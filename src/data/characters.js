@@ -1,0 +1,60 @@
+// Playable characters. HP is measured in half-hearts.
+export const CHARACTERS = {
+  infantry: {
+    id: 'infantry',
+    name: 'Sgt. Hale',
+    role: 'Infantry',
+    texture: 'p_infantry',
+    desc: 'Balanced rifleman. Lobs frag grenades.',
+    hp: 6,
+    speed: 150,
+    damage: 1,
+    fireRate: 1,
+    weapon: 'rifle',
+    ability: {
+      id: 'grenade',
+      name: 'Frag Grenade',
+      desc: 'Throw a grenade in your facing direction.',
+      cooldown: 5000,
+    },
+  },
+  medic: {
+    id: 'medic',
+    name: 'Cpl. Reyes',
+    role: 'Medic',
+    texture: 'p_medic',
+    desc: 'Tough and quick, weaker shots. Patches herself up.',
+    hp: 8,
+    speed: 165,
+    damage: 0.75,
+    fireRate: 0.85,
+    weapon: 'rifle',
+    ability: {
+      id: 'medkit',
+      name: 'Field Dressing',
+      desc: 'Heal one heart.',
+      cooldown: 18000,
+    },
+  },
+  commando: {
+    id: 'commando',
+    name: 'Lt. Varga',
+    role: 'Commando',
+    texture: 'p_commando',
+    desc: 'Glass cannon. Dashes through danger.',
+    hp: 4,
+    speed: 175,
+    damage: 1.45,
+    fireRate: 0.9,
+    weapon: 'smg',
+    unlock: 'commando',
+    ability: {
+      id: 'dash',
+      name: 'Combat Roll',
+      desc: 'Dash forward, invulnerable while rolling.',
+      cooldown: 2200,
+    },
+  },
+};
+
+export const CHARACTER_ORDER = ['infantry', 'medic', 'commando'];

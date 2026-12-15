@@ -93,7 +93,9 @@ export class TankBoss extends Boss {
         const dx = this.targetX - this.x;
         if (Math.abs(dx) < 6) this.targetX = rnd(INNER_LEFT + 60, INNER_RIGHT - 60);
         this.setVelocityX(Math.sign(dx) * 70);
-        this.setVelocityY(Math.sign(this.player.y - this.y) * 25);
+        // Drift toward the player's row but stay in the upper two thirds of the arena.
+        const wantY = Phaser.Math.Clamp(this.player.y, INNER_TOP + 60, INNER_TOP + 190);
+        this.setVelocityY(Math.sign(wantY - this.y) * 25);
         if (time > this.stateUntil) this.pickAttack(time);
         break;
       }
@@ -207,9 +209,7 @@ export class BunkerBoss extends Boss {
     scene.time.delayedCall(800, () => {
       if (!this.active) return;
       for (const sx of [-1, 1]) {
-        const t = new Turret(scene, CENTER_X + sx * 160, INNER_TOP + 60, this);
-        scene.enemies.add(t);
-        this.turrets.push(t);
+        this.turrets.push(new Turret(scene, CENTER_X + sx * 160, INNER_TOP + 60, this));
       }
     });
   }
@@ -220,7 +220,7 @@ export class BunkerBoss extends Boss {
   }
 
   takeDamage(amount, source) {
-    const reduced = this.turrets.length > 0 ? amount * 0.4 : amount;
+    const reduced = this.turrets.length > 0 ? amount * 0.5 : amount;
     super.takeDamage(reduced, source);
   }
 

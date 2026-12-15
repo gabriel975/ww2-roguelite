@@ -7,6 +7,7 @@ import { itemFrame, ITEMS } from '../data/items.js';
 import { bus, EV } from '../systems/events.js';
 import { sfx } from '../systems/sfx.js';
 import { newRun } from '../systems/run.js';
+import { save } from '../systems/save.js';
 
 const MAP_CELL_W = 9;
 const MAP_CELL_H = 7;
@@ -67,7 +68,7 @@ export default class UIScene extends Phaser.Scene {
     this.bossBar.add(this.bossName);
 
     // Toasts.
-    this.toast = this.add.container(GAME_WIDTH / 2, ROOM_Y + 70).setDepth(DEPTH.ui).setAlpha(0);
+    this.toast = this.add.container(GAME_WIDTH / 2, ROOM_Y + 104).setDepth(DEPTH.ui).setAlpha(0);
     this.toastBg = this.add.rectangle(0, 0, 10, 10, 0x000000, 0.6);
     this.toastTitle = text(this, 0, 0, '', 3, COLORS.yellow).setOrigin(0.5);
     this.toastSub = text(this, 0, 0, '', 1, 0xd9d2b8).setOrigin(0.5);
@@ -274,6 +275,11 @@ export default class UIScene extends Phaser.Scene {
       const game = this.scene.get('Game');
       game.scene.resume();
       game.abandonRun();
+    } else if (Phaser.Input.Keyboard.JustDown(k.M)) {
+      save.data.settings.sound = !save.data.settings.sound;
+      save.save();
+      sfx.setEnabled(save.data.settings.sound);
+      sfx.play('ui');
     }
   }
 

@@ -21,13 +21,18 @@ function defaults() {
   };
 }
 
+const isPlainObject = (v) => v && typeof v === 'object' && !Array.isArray(v);
+
+// Fills the default shape with saved values. Fixed-shape objects are merged key by key so
+// new fields get defaults; dictionary-style objects (empty defaults) are copied wholesale.
 function merge(base, data) {
-  if (!data || typeof data !== 'object') return base;
+  if (!isPlainObject(data)) return base;
   for (const k of Object.keys(base)) {
-    if (k in data) {
-      if (base[k] && typeof base[k] === 'object' && !Array.isArray(base[k])) base[k] = merge(base[k], data[k]);
-      else base[k] = data[k];
-    }
+    if (!(k in data)) continue;
+    if (isPlainObject(base[k])) {
+      if (Object.keys(base[k]).length === 0) base[k] = isPlainObject(data[k]) ? { ...data[k] } : base[k];
+      else base[k] = merge(base[k], data[k]);
+    } else base[k] = data[k];
   }
   return base;
 }

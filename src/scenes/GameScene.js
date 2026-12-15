@@ -93,7 +93,7 @@ export default class GameScene extends Phaser.Scene {
   }
 
   get enemyHpMul() {
-    return 1 + this.run.floor * 0.3;
+    return 1 + this.run.floor * 0.25;
   }
 
   get enemyAggro() {
@@ -351,9 +351,7 @@ export default class GameScene extends Phaser.Scene {
   spawnEnemy(type, x, y) {
     const Cls = ENEMY_CLASSES[type];
     if (!Cls) return null;
-    const e = new Cls(this, Phaser.Math.Clamp(x, INNER_LEFT + 16, INNER_RIGHT - 16), Phaser.Math.Clamp(y, INNER_TOP + 16, INNER_BOTTOM - 16));
-    this.enemies.add(e);
-    return e;
+    return new Cls(this, Phaser.Math.Clamp(x, INNER_LEFT + 16, INNER_RIGHT - 16), Phaser.Math.Clamp(y, INNER_TOP + 16, INNER_BOTTOM - 16));
   }
 
   spawnPickup(x, y, kind, opts = {}) {
@@ -441,7 +439,6 @@ export default class GameScene extends Phaser.Scene {
     this.roomDelay(900, () => {
       const Cls = BOSS_CLASSES[def.boss];
       this.boss = new Cls(this);
-      this.enemies.add(this.boss);
       room.spawning = false;
     });
   }
@@ -734,7 +731,7 @@ export default class GameScene extends Phaser.Scene {
 
   checkRoomClear() {
     const room = this.room;
-    if (!room || room.cleared || room.spawning || this.gameOver) return;
+    if (!room || room.cleared || room.spawning || this.gameOver || this.bossDying) return;
     if (this.enemies.countActive(true) > 0) return;
     room.cleared = true;
     this.run.roomsCleared += 1;

@@ -12,7 +12,7 @@ export const ENEMY_STATS = {
 };
 
 export const BOSS_STATS = {
-  tank: { hp: 110, texture: 'b_tank', name: 'Steel Boar' },
-  bunker: { hp: 110, texture: 'b_bunker', name: 'Thunder Bunker' },
-  general: { hp: 120, texture: 'b_general', name: 'General Vulture' },
+  tank: { hp: 100, texture: 'b_tank', name: 'Steel Boar' },
+  bunker: { hp: 90, texture: 'b_bunker', name: 'Thunder Bunker' },
+  general: { hp: 110, texture: 'b_general', name: 'General Vulture' },
 };

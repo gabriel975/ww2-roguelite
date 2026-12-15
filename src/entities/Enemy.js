@@ -11,6 +11,8 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
     this.def = stats;
     scene.add.existing(this);
     scene.physics.add.existing(this);
+    // Join the group first: a physics group resets body defaults (world bounds, immovable) on add.
+    scene.enemies.add(this);
     this.setDepth(DEPTH.entity);
     this.setCollideWorldBounds(true);
     this.body.setSize(18, 20).setOffset(7, 10);
